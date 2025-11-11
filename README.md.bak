@@ -1,0 +1,39 @@
+# 2025ML-spamEmail
+
+Spam/ham 文本分類，採用 OpenSpec 工作流與傳統 ML（LR/NB/SVM）。  
+Demo（Streamlit）：https://2025spamemail.streamlit.app/
+
+## 環境
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -U pip
+pip install -r requirements.txt
+```
+## 訓練與評估
+```bash
+複製程式碼
+python src/train.py --data Chapter03/datasets/sms_spam_no_header.csv --algos lr,nb,svm
+python src/evaluate.py --data Chapter03/datasets/sms_spam_no_header.csv --algo lr
+```
+輸出：
+model/：vectorizer、model-*.joblib、label_encoder
+artifacts/：confusion matrix、roc、report
+
+## Streamlit
+```bash
+複製程式碼
+streamlit run src/ui_streamlit.py
+專案結構
+css
+複製程式碼
+openspec/ (project.md, AGENTS.md, proposals/)
+src/ (preprocess, train, evaluate, ui_streamlit)
+model/, artifacts/
+```
+## OpenSpec
+
+需求、範圍：見 openspec/project.md
+工作流：見 openspec/AGENTS.md
+變更提案：openspec/proposals/0001-preprocess-module.md
+
